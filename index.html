@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada da Calma | Anna Sophia Wassermann</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Mulish & Quicksand (Identidade Blue Serenity) -->
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Mulish', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        soft: {
+                            bg: '#F0F9FF',      /* Fundo Nuvem */
+                            white: '#FFFFFF',
+                            light: '#E0F2FE',   /* Azul Bebê */
+                            mid: '#BAE6FD',     /* Azul Céu */
+                            primary: '#0EA5E9', /* Azul Vibrante */
+                            dark: '#0284C7',    /* Azul Escuro */
+                            deep: '#0C4A6E',    /* Azul Marinho Profundo */
+                            alert: '#FF8A80',   /* Coral Suave */
+                        }
+                    },
+                    boxShadow: {
+                        'soft-blue': '0 15px 40px -10px rgba(14, 165, 233, 0.25)',
+                        'float': '0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01)',
+                        'card': '0 4px 20px rgba(12, 74, 110, 0.05)',
+                        'icon': '0 10px 20px -5px rgba(14, 165, 233, 0.3)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'ripple-white': 'rippleWhite 2s infinite', /* Efeito Suave Play */
+                        'pulse-slow': 'pulse 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        rippleWhite: {
+                            '0%': { boxShadow: '0 0 0 0 rgba(255, 255, 255, 0.7)' },
+                            '70%': { boxShadow: '0 0 0 15px rgba(255, 255, 255, 0)' },
+                            '100%': { boxShadow: '0 0 0 0 rgba(255, 255, 255, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F0F9FF;
+            color: #0C4A6E;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 32px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(224, 242, 254, 0.5);
+            z-index: 49;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #0EA5E9;
+            width: 0%;
+            transition: width 0.2s;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* WhatsApp Float */
+        .wa-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 50;
+            transition: transform 0.3s;
+        }
+        .wa-float:hover { transform: scale(1.1); }
+        
+        .wa-tooltip {
+            position: absolute;
+            right: 70px;
+            background: white;
+            color: #333;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .wa-tooltip.show { opacity: 1; }
+
+        /* Botão Blue Serenity */
+        .btn-soft {
+            background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+            color: white;
+            border-radius: 50px;
+            font-family: 'Mulish', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-soft:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -5px rgba(14, 165, 233, 0.6);
+            filter: brightness(1.1);
+        }
+
+        /* Card Flutuante */
+        .card-diagnosis {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px -5px rgba(12, 74, 110, 0.05);
+            border: 1px solid #E0F2FE;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-diagnosis:hover {
+            transform: translateY(-5px);
+            border-color: #BAE6FD;
+            box-shadow: 0 15px 40px -5px rgba(12, 74, 110, 0.1);
+        }
+        .card-number {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 100px;
+            font-weight: 700;
+            color: #F0F9FF;
+            z-index: 0;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        /* Notificação Toast */
+        .toast-social {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 50;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(12, 74, 110, 0.15);
+            transform: translateY(150%);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: 300px;
+            border: 1px solid #E0F2FE;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .toast-social.show { transform: translateY(0); }
+
+        /* VSL Player Mockup */
+        .player-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px -15px rgba(14, 165, 233, 0.25);
+            border: 6px solid white;
+        }
+
+        /* Play Button Suave */
+        .play-btn-soft {
+            width: 80px; height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.6);
+            color: white;
+            font-size: 24px;
+            padding-left: 4px;
+            transition: all 0.3s;
+            animation: ripple-white 2s infinite;
+        }
+        .group:hover .play-btn-soft {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Ícone Bônus Estilizado */
+        .bonus-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #E0F2FE 0%, #FFFFFF 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #0EA5E9;
+            box-shadow: inset 0 0 0 1px #BAE6FD, 0 10px 20px -5px rgba(14, 165, 233, 0.15);
+        }
+    </style>
+</head>
+<body class="pt-[32px]">
+
+    <!-- 1. HEADERS & FLUTUANTES -->
+    
+    <!-- Sticky Top Bar -->
+    <div class="fixed top-0 left-0 w-full h-[32px] bg-soft-deep text-white flex items-center justify-center text-xs z-50 font-bold shadow-md">
+        <i class="fas fa-clock text-soft-mid mr-2 animate-pulse"></i>
+        <span>Inscrições encerram em <span id="countdown" class="font-mono text-soft-mid ml-1">00:14:59</span></span>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- WhatsApp -->
+    <a href="#" class="wa-float">
+        <i class="fab fa-whatsapp"></i>
+        <div class="wa-tooltip" id="waTooltip">Dúvida sobre o curso?</div>
+    </a>
+
+    <!-- Notificação Social (Toast) - NOME LIMPO -->
+    <div id="socialToast" class="toast-social">
+        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 flex-shrink-0">
+            <i class="fas fa-check"></i>
+        </div>
+        <div>
+            <p class="text-xs text-soft-deep leading-snug"><span id="buyerName" class="font-bold">Mariana S.</span> acabou de se inscrever.</p>
+        </div>
+    </div>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative pt-16 pb-20 px-4 text-center overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-soft-light rounded-full blur-[100px] -z-10 opacity-70"></div>
+        <div class="absolute bottom-0 right-[-10%] w-96 h-96 bg-soft-mid rounded-full blur-[100px] -z-10 opacity-50"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <!-- Eyebrow -->
+            <p data-aos="fade-down" class="text-xs font-bold text-soft-primary uppercase tracking-[0.25em] mb-6 bg-white/50 inline-block px-4 py-1 rounded-full border border-soft-mid/30">
+                Método Neuropsicopedagógico & Educação Positiva
+            </p>
+
+            <!-- Headline -->
+            <h1 data-aos="fade-up" class="font-display text-4xl md:text-6xl font-bold text-soft-deep leading-tight mb-6">
+                Transforme o Caos Emocional em <span class="text-soft-primary relative inline-block">Cooperação.</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p data-aos="fade-up" data-aos-delay="100" class="text-lg md:text-xl text-soft-deep/70 mb-10 max-w-3xl mx-auto font-medium leading-relaxed">
+                Descubra como eliminar gritos e castigos usando a Neurociência. Um caminho validado por 8 anos de prática clínica para pais que desejam criar filhos emocionalmente saudáveis.
+            </p>
+
+            <!-- VSL Frame (NO TOPO + PLAY SUAVE) -->
+            <div data-aos="zoom-in" class="max-w-3xl mx-auto mb-12 relative group cursor-pointer" onclick="alert('Play VSL')">
+                <div class="player-wrapper bg-black">
+                    <img src="https://images.unsplash.com/photo-1544126566-475a10629df9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-90 transition duration-500">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <!-- Botão Play com efeito Suave (Ripple White) -->
+                        <div class="play-btn-soft">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div data-aos="fade-up" class="flex flex-col items-center gap-4">
+                <a href="#oferta" class="btn-soft px-10 py-5 text-lg flex items-center gap-3">
+                    QUERO ACESSAR O PROTOCOLO AGORA ➔
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar - GARANTIA 15 DIAS -->
+    <div class="bg-soft-light/40 border-y border-soft-light py-6 px-4 backdrop-blur-sm">
+        <div class="max-w-5xl mx-auto flex flex-wrap justify-center md:justify-between gap-6 text-sm font-bold text-soft-deep/70 uppercase tracking-wide">
+            <span class="flex items-center gap-2"><i class="fas fa-shield-alt text-soft-primary"></i> Garantia Blindada de 15 Dias</span>
+            <span class="flex items-center gap-2"><i class="fas fa-play-circle text-soft-primary"></i> Acesso Imediato às Aulas</span>
+            <span class="flex items-center gap-2"><i class="fas fa-users text-soft-primary"></i> +2.000 Famílias Transformadas</span>
+        </div>
+    </div>
+
+    <!-- 3. COPY EMOCIONAL (STORY SECTION) -->
+    <section class="py-24 px-4 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-lg leading-relaxed text-soft-deep/90 space-y-8 font-medium">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-8 text-soft-deep">Quem vai segurar a sua mão quando ela tremer?</h2>
+                
+                <p>Daqui a 20 anos, a sua casa vai ficar silenciosa.</p>
+                <p>Não vai ter lego pisado no meio da sala. Não vai ter ninguém gritando "mãe, vem ver!" enquanto você tenta tomar um café quente. As paredes vão estar impecáveis, sem nenhuma marca de giz de cera ou dedinhos de gordura.</p>
+                
+                <p>Tudo vai estar no lugar. Finalmente.</p>
+                <p>E nesse silêncio, você vai fechar os olhos e tentar imaginar onde ele está agora.</p>
+                <p>Ele cresceu. Ele é um homem agora. Tem a vida dele, os problemas dele, as escolhas dele.</p>
+                
+                <div class="p-8 bg-soft-bg border-l-4 border-soft-primary rounded-r-2xl italic shadow-sm">
+                    "E a grande questão que define tudo não é se ele virou médico ou engenheiro. A questão é: como ele se sente quando vê o seu nome chamando no celular?"
+                </div>
+
+                <p>Existe um futuro onde ele vê a sua chamada e sorri. Ele atende porque quer ouvir a sua voz, porque você é o porto seguro onde ele ancora quando o mar da vida adulta está agitado. Nesse futuro, ele vem te visitar no domingo não por obrigação, mas porque a sua cozinha ainda é o melhor lugar do mundo para desabafar.</p>
+                <p>Mas existe um outro futuro. Um onde ele vê a chamada e sente um peso no estômago. Ele atende por culpa, por dever. A conversa é rápida, superficial. Ele fala do tempo, do trânsito, mas nunca fala do que dói no coração dele. Porque ele aprendeu, lá atrás, que mostrar vulnerabilidade perto de você era perigoso.</p>
+                
+                <p class="font-bold text-soft-primary">A gente esquece que a vida é um ciclo.</p>
+                <p>Hoje, ele depende da sua paciência para amarrar o sapato, para lidar com o choro, para entender o mundo. Mas o tempo é implacável. Daqui a alguns anos, pode ser que você precise da paciência dele. Quando suas mãos tremerem para segurar a colher. Quando você contar a mesma história pela terceira vez no mesmo dia. Quando você se sentir frágil e assustada com a velhice.</p>
+                
+                <p><strong>Quem ele vai ser nessa hora?</strong></p>
+                <p>Ele vai ser o homem que grita com você, impaciente, mandando você "prestar atenção"? Ou ele vai ser o homem que segura a sua mão com gentileza e diz: "Tá tudo bem, mãe. Eu tô aqui. A gente limpa e faz de novo."?</p>
+                
+                <p>Sabe de onde ele vai tirar essa resposta? Ele vai tirar da memória. Do arquivo que estamos gravando hoje, nessa terça-feira caótica, quando ele derrubou o suco no tapete e olhou para você com medo.</p>
+                <p>A forma como você reage hoje é o ensaio de como ele vai te tratar amanhã. A compaixão que você oferece hoje é a compaixão que você vai receber na velhice.</p>
+                
+                <p>Eu sei que é pesado pensar nisso. Eu sei que dá um nó na garganta. Porque a gente não erra por maldade. A gente erra por cansaço. A gente erra porque repete o que fizeram com a gente.</p>
+                <p>Mas o roteiro ainda não acabou. A tinta ainda está fresca.</p>
+                <p>Eu passei os últimos anos da minha vida estudando exatamente como reescrever esse roteiro. Como quebrar esse ciclo de distanciamento e medo, e trocá-lo por um ciclo de lealdade e afeto que dura até o fim da vida.</p>
+                
+                <p>Eu coloquei tudo o que eu sei, não sobre "técnicas", mas sobre conexão humana, em um lugar especial.</p>
+                
+                <p>Não é um manual de regras. É um convite para mudar a memória que o seu filho vai ter de você.</p>
+                <p>Se você quiser começar a escrever esse novo final para a história de vocês hoje, o caminho está aqui embaixo.</p>
+
+                <div class="text-center pt-8">
+                    <a href="#oferta" class="btn-soft w-full md:w-auto px-6 py-5 text-sm md:text-base shadow-lg block md:inline-block leading-tight h-auto min-h-[60px] flex items-center justify-center whitespace-normal">
+                        QUERO ESCREVER UMA NOVA HISTÓRIA
+                    </a>
+                </div>
+                
+                <p class="text-right text-sm italic mt-8 text-soft-deep/60">Com amor,<br>Anna Sophia</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SEÇÃO DE DIAGNÓSTICO -->
+    <section class="py-24 px-4 bg-soft-bg relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <h2 class="text-center font-display text-3xl md:text-4xl font-bold text-soft-deep mb-16">Você sente que sua casa virou um campo de batalha?</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="card-diagnosis p-8" data-aos="fade-up">
+                    <div class="card-number">01</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center text-red-400 text-2xl mb-6 shadow-sm"><i class="fas fa-bomb"></i></div>
+                        <h3 class="font-display font-bold text-xl text-soft-deep mb-3">Birras Explosivas</h3>
+                        <p class="text-sm text-soft-deep/70 leading-relaxed">O menor 'não' gera gritos e choro incontrolável que parecem não ter fim.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="card-diagnosis p-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-number">02</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-400 text-2xl mb-6 shadow-sm"><i class="fas fa-deaf"></i></div>
+                        <h3 class="font-display font-bold text-xl text-soft-deep mb-3">Surdez Seletiva</h3>
+                        <p class="text-sm text-soft-deep/70 leading-relaxed">Você precisa repetir 10x e sente que só é ouvida quando grita.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="card-diagnosis p-8" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-number">03</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-400 text-2xl mb-6 shadow-sm"><i class="fas fa-hand-rock"></i></div>
+                        <h3 class="font-display font-bold text-xl text-soft-deep mb-3">Agressividade Física</h3>
+                        <p class="text-sm text-soft-deep/70 leading-relaxed">Seu filho bate, morde ou joga objetos quando frustrado.</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="card-diagnosis p-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-number">04</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-400 text-2xl mb-6 shadow-sm"><i class="fas fa-sad-tear"></i></div>
+                        <h3 class="font-display font-bold text-xl text-soft-deep mb-3">Culpa Noturna</h3>
+                        <p class="text-sm text-soft-deep/70 leading-relaxed">Você promete não gritar, falha, e vai dormir se sentindo a pior mãe/pai do mundo.</p>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="card-diagnosis p-8" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-number">05</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-500 text-2xl mb-6 shadow-sm"><i class="fas fa-fire"></i></div>
+                        <h3 class="font-display font-bold text-xl text-soft-deep mb-3">Descontrole Emocional</h3>
+                        <p class="text-sm text-soft-deep/70 leading-relaxed">Você perde a paciência rápido e reage no piloto automático da raiva.</p>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="card-diagnosis p-8" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card-number">06</div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-green-500 text-2xl mb-6 shadow-sm"><i class="fas fa-clock"></i></div>
+                        <h3 class="font-display font-bold text-xl text-soft-deep mb-3">Falta de Rotina</h3>
+                        <p class="text-sm text-soft-deep/70 leading-relaxed">Hora de comer, banho e dormir são momentos de guerra diária e exaustão.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SOBRE A MENTORA (FOTO ORIGINAL) -->
+    <section class="py-24 px-4 bg-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-16 relative z-10">
+            <div class="md:w-3/5" data-aos="fade-right">
+                <h2 class="font-display text-4xl font-bold text-soft-deep mb-6">Quem é Anna Sophia Wassermann?</h2>
+                <p class="text-soft-deep/80 text-lg leading-relaxed mb-6">
+                    Neuropsicopedagoga e Especialista em Orientação Parental. Há mais de 8 anos, combino a ciência do cérebro com a prática do amor para ajudar famílias a encontrarem a paz.
+                </p>
+                
+                <div class="border-l-4 border-soft-primary pl-6 py-4 my-8 italic text-soft-deep font-medium bg-soft-bg rounded-r-xl">
+                    "Não existe criança difícil, existe criança cujo cérebro ainda não aprendeu a lidar com a frustração. Minha missão é te dar as ferramentas para ensinar isso."
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-4">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-soft-light rounded-full flex items-center justify-center text-soft-primary mb-2"><i class="fas fa-brain"></i></div>
+                        <span class="text-xs font-bold text-soft-deep uppercase tracking-wide">Neurociência</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-soft-light rounded-full flex items-center justify-center text-soft-primary mb-2"><i class="fas fa-certificate"></i></div>
+                        <span class="text-xs font-bold text-soft-deep uppercase tracking-wide">8+ Anos Clínica</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-soft-light rounded-full flex items-center justify-center text-soft-primary mb-2"><i class="fas fa-heart"></i></div>
+                        <span class="text-xs font-bold text-soft-deep uppercase tracking-wide">Orientadora</span>
+                    </div>
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-10 h-10 bg-soft-light rounded-full flex items-center justify-center text-soft-primary mb-2"><i class="fas fa-check"></i></div>
+                        <span class="text-xs font-bold text-soft-deep uppercase tracking-wide">Validado</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-2/5 relative" data-aos="zoom-in">
+                <div class="absolute inset-0 bg-soft-mid rounded-3xl transform rotate-3 scale-105 opacity-50"></div>
+                <img src="foto.png" alt="Anna Sophia" class="relative rounded-3xl shadow-xl w-full object-cover transition duration-500 border-4 border-white">
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TRANSFORMAÇÃO -->
+    <section class="py-24 px-4 bg-soft-bg">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-center font-display text-3xl font-bold text-soft-deep mb-12">A Diferença entre Educar no Caos e com Ciência</h2>
+            
+            <div class="grid md:grid-cols-2 rounded-3xl overflow-hidden shadow-soft-blue border border-soft-light">
+                <div class="bg-red-50/80 p-10 border-r border-gray-200">
+                    <div class="flex justify-center mb-6"><div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center text-red-500 text-2xl"><i class="fas fa-times"></i></div></div>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex gap-3 items-start"><span class="text-red-500 font-bold mt-1">✗</span> Gritos como ferramenta de ordem</li>
+                        <li class="flex gap-3 items-start"><span class="text-red-500 font-bold mt-1">✗</span> Ameaças e castigos constantes</li>
+                        <li class="flex gap-3 items-start"><span class="text-red-500 font-bold mt-1">✗</span> Criança obedece por medo</li>
+                        <li class="flex gap-3 items-start"><span class="text-red-500 font-bold mt-1">✗</span> Distanciamento emocional</li>
+                        <li class="flex gap-3 items-start"><span class="text-red-500 font-bold mt-1">✗</span> Ciclo infinito de brigas e culpa</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-10">
+                    <div class="flex justify-center mb-6"><div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center text-green-500 text-2xl"><i class="fas fa-check"></i></div></div>
+                    <ul class="space-y-4 text-soft-deep font-medium">
+                        <li class="flex gap-3 items-start"><span class="text-green-500 font-bold mt-1">✓</span> Comunicação firme e gentil</li>
+                        <li class="flex gap-3 items-start"><span class="text-green-500 font-bold mt-1">✓</span> Consequências lógicas</li>
+                        <li class="flex gap-3 items-start"><span class="text-green-500 font-bold mt-1">✓</span> Criança coopera por conexão</li>
+                        <li class="flex gap-3 items-start"><span class="text-green-500 font-bold mt-1">✓</span> Vínculo de confiança fortalecido</li>
+                        <li class="flex gap-3 items-start"><span class="text-green-500 font-bold mt-1">✓</span> Lar de paz e harmonia</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. MÓDULOS -->
+    <section class="py-24 px-4 bg-soft-deep text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-soft-primary/20 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <h2 class="text-center font-display text-3xl font-bold mb-12">A Jornada do Curso</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cards -->
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-2xl hover:bg-white/20 transition group">
+                    <span class="text-xs font-bold text-soft-mid uppercase tracking-widest group-hover:text-white transition">Módulo 01</span>
+                    <h3 class="font-display font-bold text-lg mb-2 mt-2">O Cérebro da Criança</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">Entenda a imaturidade do córtex pré-frontal e por que eles "não obedecem".</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-2xl hover:bg-white/20 transition group">
+                    <span class="text-xs font-bold text-soft-mid uppercase tracking-widest group-hover:text-white transition">Módulo 02</span>
+                    <h3 class="font-display font-bold text-lg mb-2 mt-2">Autocontrole dos Pais</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">Técnicas de regulação adulta para não explodir diante do caos.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-2xl hover:bg-white/20 transition group">
+                    <span class="text-xs font-bold text-soft-mid uppercase tracking-widest group-hover:text-white transition">Módulo 03</span>
+                    <h3 class="font-display font-bold text-lg mb-2 mt-2">Decifrando a Birra</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">A neurociência por trás do choro e como acolher sem ceder.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-2xl hover:bg-white/20 transition group">
+                    <span class="text-xs font-bold text-soft-mid uppercase tracking-widest group-hover:text-white transition">Módulo 04</span>
+                    <h3 class="font-display font-bold text-lg mb-2 mt-2">Comunicação NV</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">Scripts práticos para falar e ser ouvido na primeira vez.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-2xl hover:bg-white/20 transition group">
+                    <span class="text-xs font-bold text-soft-mid uppercase tracking-widest group-hover:text-white transition">Módulo 05</span>
+                    <h3 class="font-display font-bold text-lg mb-2 mt-2">Sono & Rotina</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">Estruturando o dia para reduzir o cortisol e melhorar o sono.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-2xl hover:bg-white/20 transition group">
+                    <span class="text-xs font-bold text-soft-mid uppercase tracking-widest group-hover:text-white transition">Módulo 06</span>
+                    <h3 class="font-display font-bold text-lg mb-2 mt-2">Limites que Conectam</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">Como dizer "não" com firmeza e gentileza simultâneas.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-2xl hover:bg-white/20 transition group">
+                    <span class="text-xs font-bold text-soft-mid uppercase tracking-widest group-hover:text-white transition">Módulo 07</span>
+                    <h3 class="font-display font-bold text-lg mb-2 mt-2">Telas e Tecnologias</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">O impacto da dopamina e como gerenciar o uso saudável.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/10 p-6 rounded-2xl hover:bg-white/20 transition group">
+                    <span class="text-xs font-bold text-soft-mid uppercase tracking-widest group-hover:text-white transition">Módulo 08</span>
+                    <h3 class="font-display font-bold text-lg mb-2 mt-2">Autoestima Blindada</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">Ferramentas para criar filhos seguros e emocionalmente fortes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PROVA SOCIAL -->
+    <section class="py-24 px-4 bg-white">
+        <h2 class="text-center font-display text-3xl font-bold text-soft-deep mb-12">O que dizem os pais que aplicaram</h2>
+        <div class="flex overflow-x-auto pb-8 gap-6 max-w-6xl mx-auto snap-x">
+            <div class="min-w-[300px] md:min-w-[350px] bg-soft-bg p-8 rounded-3xl border border-soft-light snap-center shadow-sm">
+                <div class="text-yellow-400 text-xs mb-4">★★★★★</div>
+                <p class="text-sm text-soft-deep italic mb-6 leading-relaxed">"Minha casa mudou completamente. Eu gritava todo dia, agora consigo conversar e ele me escuta. A sensação de paz é impagável."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-full h-full object-cover"></div>
+                    <div>
+                        <p class="font-bold text-sm text-soft-deep">Carla M.</p>
+                        <p class="text-xs text-gray-500">Mãe do Theo, 4 anos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="min-w-[300px] md:min-w-[350px] bg-soft-bg p-8 rounded-3xl border border-soft-light snap-center shadow-sm">
+                <div class="text-yellow-400 text-xs mb-4">★★★★★</div>
+                <p class="text-sm text-soft-deep italic mb-6 leading-relaxed">"Parei de gritar. Simples assim. O módulo sobre o cérebro abriu meus olhos. Entendi que ele não fazia por mal, mas por imaturidade."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-full h-full object-cover"></div>
+                    <div>
+                        <p class="font-bold text-sm text-soft-deep">Fernanda S.</p>
+                        <p class="text-xs text-gray-500">Mãe da Bia, 2 anos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="min-w-[300px] md:min-w-[350px] bg-soft-bg p-8 rounded-3xl border border-soft-light snap-center shadow-sm">
+                <div class="text-yellow-400 text-xs mb-4">★★★★★</div>
+                <p class="text-sm text-soft-deep italic mb-6 leading-relaxed">"Melhor investimento. O suporte da Anna é incrível. O Guia de Desfralde que vem de bônus me salvou!"</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden"><img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-full h-full object-cover"></div>
+                    <div>
+                        <p class="font-bold text-sm text-soft-deep">Juliana K.</p>
+                        <p class="text-xs text-gray-500">Mãe de Gêmeos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. BÔNUS (ÍCONES ESTILIZADOS - NOVO TÍTULO) -->
+    <section class="py-24 px-4 bg-soft-bg relative overflow-hidden">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="text-center font-display text-3xl font-bold text-soft-deep mb-16">Presentes Especiais para Acelerar sua Paz</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Bonus 1 -->
+                <div class="bg-white p-6 rounded-3xl shadow-card border border-soft-light flex items-center gap-6 group hover:border-soft-primary/30 transition duration-300">
+                    <div class="bonus-icon flex-shrink-0 group-hover:scale-110 transition duration-300">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div>
+                        <div class="inline-block bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded mb-2">GRÁTIS</div>
+                        <h4 class="font-display font-bold text-soft-deep text-lg">Guia do Desfralde</h4>
+                        <p class="text-sm text-gray-600 mb-1">Passo a passo respeitoso e sem traumas.</p>
+                        <p class="text-xs text-gray-400 line-through">Vendido por: R$ 97,00</p>
+                    </div>
+                </div>
+
+                <!-- Bonus 2 -->
+                <div class="bg-white p-6 rounded-3xl shadow-card border border-soft-light flex items-center gap-6 group hover:border-soft-primary/30 transition duration-300">
+                    <div class="bonus-icon flex-shrink-0 group-hover:scale-110 transition duration-300">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div>
+                        <div class="inline-block bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded mb-2">GRÁTIS</div>
+                        <h4 class="font-display font-bold text-soft-deep text-lg">SOS Birra em Público</h4>
+                        <p class="text-sm text-gray-600 mb-1">Manual de bolso para crises fora de casa.</p>
+                        <p class="text-xs text-gray-400 line-through">Vendido por: R$ 47,00</p>
+                    </div>
+                </div>
+
+                <!-- Bonus 3 -->
+                <div class="bg-white p-6 rounded-3xl shadow-card border border-soft-light flex items-center gap-6 group hover:border-soft-primary/30 transition duration-300">
+                    <div class="bonus-icon flex-shrink-0 group-hover:scale-110 transition duration-300">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <div class="inline-block bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded mb-2">GRÁTIS</div>
+                        <h4 class="font-display font-bold text-soft-deep text-lg">Comunidade de Alunos</h4>
+                        <p class="text-sm text-gray-600 mb-1">Acesso ao grupo exclusivo para troca.</p>
+                        <p class="text-xs text-gray-400 line-through">Valor Inestimável</p>
+                    </div>
+                </div>
+
+                <!-- Bonus 4 -->
+                <div class="bg-white p-6 rounded-3xl shadow-card border border-soft-light flex items-center gap-6 group hover:border-soft-primary/30 transition duration-300">
+                    <div class="bonus-icon flex-shrink-0 group-hover:scale-110 transition duration-300">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div>
+                        <div class="inline-block bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded mb-2">GRÁTIS</div>
+                        <h4 class="font-display font-bold text-soft-deep text-lg">Rivalidade entre Irmãos</h4>
+                        <p class="text-sm text-gray-600 mb-1">Masterclass: Como acabar com as brigas.</p>
+                        <p class="text-xs text-gray-400 line-through">Vendido por: R$ 97,00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. OFERTA (PREÇO 997 & PARCELAMENTO) -->
+    <section id="oferta" class="py-24 px-4 relative overflow-hidden bg-gradient-to-b from-white to-soft-bg">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-soft-primary/5 blur-[100px] pointer-events-none rounded-full"></div>
+
+        <div class="max-w-lg mx-auto relative z-10" data-aos="zoom-in-up">
+            
+            <p class="font-mono text-soft-primary text-center font-bold mb-6 animate-pulse">Esta condição especial encerra em: <span id="offerCountdown">00:14:59</span></p>
+
+            <div class="bg-white rounded-[2.5rem] shadow-soft-blue border border-soft-light overflow-hidden relative">
+                <div class="bg-soft-primary text-white text-center py-4">
+                    <h3 class="font-bold text-sm uppercase tracking-widest">Acesso Vitalício</h3>
+                </div>
+                
+                <div class="p-8 md:p-12 text-center">
+                    <!-- Preço Ancorado Ajustado -->
+                    <p class="text-gray-400 line-through text-sm font-bold mb-2">De R$ 1.997,00</p>
+                    
+                    <div class="flex justify-center items-end gap-1 mb-2">
+                        <span class="text-xl font-bold text-soft-deep pb-2">12x de</span>
+                        <span class="text-6xl font-extrabold text-soft-primary">R$ 99,70</span>
+                    </div>
+                    <p class="text-sm font-bold text-soft-deep mb-6">ou R$ 997,00 à vista</p>
+
+                    <button onclick="checkout()" class="w-full btn-soft py-5 text-lg mb-8 shadow-xl animate-pulse-slow">
+                        QUERO COMEÇAR A MUDANÇA AGORA
+                    </button>
+
+                    <div class="space-y-3 text-left text-sm font-medium text-gray-600 mb-8 border-t border-b border-gray-100 py-6">
+                        <p class="flex items-center gap-3"><i class="fas fa-check-circle text-soft-primary text-lg"></i> Curso Completo (8 Módulos)</p>
+                        <p class="flex items-center gap-3"><i class="fas fa-check-circle text-soft-primary text-lg"></i> 4 Bônus Exclusivos</p>
+                        <p class="flex items-center gap-3"><i class="fas fa-check-circle text-soft-primary text-lg"></i> Acesso por 1 Ano</p>
+                        <p class="flex items-center gap-3"><i class="fas fa-check-circle text-soft-primary text-lg"></i> Certificado de Conclusão</p>
+                        <p class="flex items-center gap-3"><i class="fas fa-check-circle text-soft-primary text-lg"></i> Suporte na Plataforma</p>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-4 bg-soft-light/30 p-4 rounded-2xl border border-soft-light">
+                        <div class="text-4xl text-soft-primary"><i class="fas fa-medal"></i></div>
+                        <div class="text-left">
+                            <p class="font-bold text-soft-deep text-sm">15 Dias de Garantia Incondicional</p>
+                            <p class="text-xs text-gray-500">Se não gostar, devolvemos 100%. Risco Zero.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section class="py-24 px-4 bg-white border-t border-soft-light">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-center font-display text-3xl font-bold text-soft-deep mb-12">Perguntas Frequentes</h2>
+            <div class="space-y-4">
+                <details class="group bg-soft-bg p-5 rounded-2xl cursor-pointer border border-transparent hover:border-soft-mid transition">
+                    <summary class="font-bold text-soft-deep list-none flex justify-between items-center">O método serve para adolescentes? <span class="text-soft-primary text-xl">+</span></summary>
+                    <p class="text-sm text-gray-600 mt-3 pl-4 border-l-2 border-soft-primary">Embora os princípios de conexão e respeito sejam universais, a linguagem e exemplos do curso são focados na primeira e segunda infância (0 a 10 anos).</p>
+                </details>
+                <details class="group bg-soft-bg p-5 rounded-2xl cursor-pointer border border-transparent hover:border-soft-mid transition">
+                    <summary class="font-bold text-soft-deep list-none flex justify-between items-center">E se eu não tiver tempo? <span class="text-soft-primary text-xl">+</span></summary>
+                    <p class="text-sm text-gray-600 mt-3 pl-4 border-l-2 border-soft-primary">As aulas são curtas e diretas ao ponto. Você pode assistir enquanto lava louça, dirige ou amamenta, funcionando quase como um podcast.</p>
+                </details>
+                <details class="group bg-soft-bg p-5 rounded-2xl cursor-pointer border border-transparent hover:border-soft-mid transition">
+                    <summary class="font-bold text-soft-deep list-none flex justify-between items-center">Funciona se só eu aplicar? <span class="text-soft-primary text-xl">+</span></summary>
+                    <p class="text-sm text-gray-600 mt-3 pl-4 border-l-2 border-soft-primary">Sim. A mudança no sistema familiar começa por um adulto. Quando você muda sua reação, o comportamento da criança muda, e o parceiro(a) acaba sendo influenciado pelo resultado.</p>
+                </details>
+                <details class="group bg-soft-bg p-5 rounded-2xl cursor-pointer border border-transparent hover:border-soft-mid transition">
+                    <summary class="font-bold text-soft-deep list-none flex justify-between items-center">É educação permissiva? <span class="text-soft-primary text-xl">+</span></summary>
+                    <p class="text-sm text-gray-600 mt-3 pl-4 border-l-2 border-soft-primary">Definitivamente não. Educação Positiva é o caminho do meio entre autoritarismo e permissividade. Você terá autoridade e limites, mas com respeito.</p>
+                </details>
+                <details class="group bg-soft-bg p-5 rounded-2xl cursor-pointer border border-transparent hover:border-soft-mid transition">
+                    <summary class="font-bold text-soft-deep list-none flex justify-between items-center">Por quanto tempo tenho acesso? <span class="text-soft-primary text-xl">+</span></summary>
+                    <p class="text-sm text-gray-600 mt-3 pl-4 border-l-2 border-soft-primary">O acesso é válido por 1 ano. Você pode ver e rever quantas vezes quiser.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-soft-deep text-white/70 py-12 text-center text-sm border-t border-soft-mid">
+        <p class="font-display font-bold text-white text-lg mb-2">Anna Sophia Wassermann</p>
+        <p class="text-xs mb-4">Neuropsicopedagogia & Orientação Parental</p>
+        <div class="flex justify-center gap-6 mb-6 text-xs text-soft-mid">
+            <a href="#" class="hover:text-white transition">Termos de Uso</a>
+            <a href="#" class="hover:text-white transition">Política de Privacidade</a>
+            <a href="#" class="hover:text-white transition">Suporte</a>
+        </div>
+        <p class="opacity-50 text-[10px] uppercase tracking-widest">&copy; 2026 Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- STICKY MOBILE CTA -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur border-t border-soft-light p-4 z-40 flex items-center justify-between shadow-lg">
+        <div>
+            <p class="text-[10px] text-gray-500 font-bold uppercase">Oferta Relâmpago</p>
+            <p class="text-xl font-bold text-soft-primary">R$ 997,00</p>
+        </div>
+        <a href="#oferta" class="bg-gradient-to-r from-soft-primary to-soft-dark text-white px-6 py-3 rounded-full font-bold text-xs uppercase tracking-widest shadow-lg">
+            Quero Agora
+        </a>
+    </div>
+
+    <!-- EXIT POPUP (Ícone Estilizado + Preço) -->
+    <div id="exitPopup" class="fixed inset-0 bg-black/60 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 relative transform scale-95 transition-transform duration-300">
+            <button onclick="closePopup()" class="absolute top-4 right-4 text-2xl text-gray-300 hover:text-soft-primary transition">&times;</button>
+            <div class="text-center">
+                <!-- Ícone Estilizado -->
+                <div class="w-16 h-16 bg-soft-light rounded-full flex items-center justify-center mx-auto mb-4 text-soft-primary text-2xl border border-soft-mid/50">
+                    <i class="fas fa-door-open"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-soft-deep mb-2">Já vai?</h3>
+                <p class="text-gray-500 text-sm mb-6">A transformação da sua família está a um clique. Garanta sua vaga com desconto e parcelamento.</p>
+                <div class="bg-soft-bg rounded-xl p-3 mb-6">
+                    <p class="text-sm font-bold text-soft-deep">⚠️ Restam <span class="slot-display text-soft-alert text-lg">30</span> vagas.</p>
+                </div>
+                <a href="#oferta" onclick="closePopup()" class="block w-full btn-soft text-center py-3 mb-3 shadow-lg">QUERO O DESCONTO</a>
+                <button onclick="closePopup()" class="text-xs text-gray-400 underline hover:text-soft-deep">Não, obrigado.</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // --- Countdown Logic ---
+        let time = 15 * 60; 
+        const countdownEls = [document.getElementById('countdown'), document.getElementById('offerCountdown')];
+        
+        setInterval(() => {
+            const minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            
+            countdownEls.forEach(el => {
+                if(el) el.innerHTML = `00:${minutes}:${seconds}`;
+            });
+            
+            if(time > 0) time--;
+        }, 1000);
+
+        // --- Scroll Progress ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("scrollProgress").style.width = scrolled + "%";
+        };
+
+        // --- Social Proof Toast Loop (Nome Limpo) ---
+        const names = ["Mariana S.", "Carla M.", "Fernanda L.", "Patrícia B.", "Juliana K."];
+        const toast = document.getElementById('socialToast');
+        const buyerName = document.getElementById('buyerName');
+
+        function showToast() {
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            buyerName.innerText = randomName;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 5000);
+        }
+        
+        setInterval(showToast, 45000);
+        setTimeout(showToast, 5000);
+
+        // --- WhatsApp Tooltip ---
+        setTimeout(() => {
+            document.getElementById('waTooltip').classList.add('show');
+            setTimeout(() => document.getElementById('waTooltip').classList.remove('show'), 6000);
+        }, 8000);
+
+        // --- Exit Popup ---
+        const popup = document.getElementById('exitPopup');
+        let popupShown = false;
+        
+        function showPopup() {
+            if(popupShown) return;
+            popupShown = true;
+            const slots = document.querySelectorAll('.slot-display');
+            slots.forEach(s => s.innerText = "30");
+            popup.classList.remove('hidden');
+            setTimeout(() => {
+                popup.classList.remove('opacity-0');
+                popup.querySelector('div').classList.remove('scale-95');
+                popup.querySelector('div').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closePopup() {
+            popup.classList.add('opacity-0');
+            popup.querySelector('div').classList.remove('scale-100');
+            popup.querySelector('div').classList.add('scale-95');
+            setTimeout(() => popup.classList.add('hidden'), 300);
+        }
+
+        document.addEventListener('mouseleave', (e) => {
+            if(e.clientY < 0) showPopup();
+        });
+
+        function checkout() { alert('Redirecionando para checkout seguro...'); }
+    </script>
+</body>
+</html>
